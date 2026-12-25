@@ -1,8 +1,8 @@
 package com.example.planeo_back.web.controller;
 
 import com.example.planeo_back.application.service.expense.ExpenseService;
-import com.example.planeo_back.web.DTO.ExpenseDTO;
-import com.example.planeo_back.web.DTO.expense.*;
+import com.example.planeo_back.web.dto.ExpenseDTO;
+import com.example.planeo_back.web.dto.expense.*;
 import org.quartz.SchedulerException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,6 +42,11 @@ public class ExpenseController {
     @GetMapping
     public ResponseEntity<List<ExpenseDTO>> getExpensesForCurrentMonth() {
         return ResponseEntity.ok(service.getExpensesForCurrentMonth());
+    }
+
+    @GetMapping("/week")
+    public ResponseEntity<ExpenseWeekDTO> getExpenseWeeks() {
+        return ResponseEntity.status(HttpStatus.OK).body(service.getExpenseWeeks());
     }
 
     @GetMapping("/category")

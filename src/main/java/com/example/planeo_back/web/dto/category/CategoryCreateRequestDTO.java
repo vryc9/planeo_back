@@ -1,4 +1,4 @@
-package com.example.planeo_back.web.DTO.category;
+package com.example.planeo_back.web.dto.category;
 
 import jakarta.validation.constraints.NotBlank;
 

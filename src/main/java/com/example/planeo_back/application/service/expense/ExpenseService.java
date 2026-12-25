@@ -7,9 +7,10 @@ import com.example.planeo_back.domain.models.expense.ExpenseDomain;
 import com.example.planeo_back.domain.ports.AccountRepository;
 import com.example.planeo_back.domain.ports.ExpenseRepository;
 import com.example.planeo_back.domain.ports.ExpenseSchedulerPort;
+import com.example.planeo_back.domain.service.WeeklyExpensesCalculator;
 import com.example.planeo_back.infrastructure.mapper.ExpenseMapper;
-import com.example.planeo_back.web.DTO.ExpenseDTO;
-import com.example.planeo_back.web.DTO.expense.*;
+import com.example.planeo_back.web.dto.ExpenseDTO;
+import com.example.planeo_back.web.dto.expense.*;
 import jakarta.transaction.Transactional;
 import org.quartz.SchedulerException;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 @Service
 public class ExpenseService{
@@ -140,6 +142,13 @@ public class ExpenseService{
 
     public List<MonthlyExpensesByCategoryDTO> getExpensesByCategoryForLastTwoMonths() {
         return mapper.transformMonthlyExpensesCategoryToDTO(repository.getExpensesByCategoryForLastTwoMonths(authService.getUsername()));
+    }
+
+    public ExpenseWeekDTO getExpenseWeeks() {
+        LocalDate today = LocalDate.now();
+        List<ExpenseDomain> expenses = repository.findExpenseSince(
+                authService.getUsername(), WeeklyExpensesCalculator.firstMondayOfMonth(today)).stream().filter(expense -> !"Abonnement".equals(expense.category().name())).toList();
+        return mapper.fromWeekDomainToDTO(WeeklyExpensesCalculator.compute(expenses, today));
     }
 
     private boolean isBeforeOfToday (LocalDate date) {

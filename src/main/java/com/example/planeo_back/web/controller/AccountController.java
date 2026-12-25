@@ -1,9 +1,9 @@
 package com.example.planeo_back.web.controller;
 
 import com.example.planeo_back.application.service.account.AccountService;
-import com.example.planeo_back.web.DTO.account.AccountCreateRequestDTO;
-import com.example.planeo_back.web.DTO.account.AccountDTO;
-import com.example.planeo_back.web.DTO.account.BalanceTransfertDTO;
+import com.example.planeo_back.web.dto.account.AccountCreateRequestDTO;
+import com.example.planeo_back.web.dto.account.AccountDTO;
+import com.example.planeo_back.web.dto.account.BalanceTransfertDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

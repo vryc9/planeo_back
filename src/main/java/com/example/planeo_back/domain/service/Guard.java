@@ -2,8 +2,8 @@ package com.example.planeo_back.domain.service;
 
 import com.example.planeo_back.application.exception.BalanceExceptionHandler;
 import com.example.planeo_back.application.exception.ExpenseExceptionHandler;
-import com.example.planeo_back.web.DTO.BalanceResponseDTO;
-import com.example.planeo_back.web.DTO.ExpenseDTO;
+import com.example.planeo_back.web.dto.BalanceResponseDTO;
+import com.example.planeo_back.web.dto.ExpenseDTO;
 
 import java.lang.reflect.Field;
 

@@ -2,6 +2,7 @@ package com.example.planeo_back.infrastructure.adapter.repository.expense;
 
 import com.example.planeo_back.domain.models.ExpenseAmountByCategoryDomain;
 import com.example.planeo_back.domain.models.expense.ExpenseDomain;
+import com.example.planeo_back.domain.models.expense.ExpenseWeekDomain;
 import com.example.planeo_back.domain.models.expense.ExpensesByCategoryDomain;
 import com.example.planeo_back.domain.models.expense.MonthlyExpensesByCategoryDomain;
 import com.example.planeo_back.infrastructure.adapter.repository.entity.Expense;
@@ -124,6 +125,12 @@ public class ExpenseRepositoryAdapter implements ExpenseRepository {
     @Override
     public List<ExpenseDomain> findExpenseByUsernameAndStatus(String username, ExpenseStatus status) {
         return repository.findExpenseByUsernameAndStatus(username, status).stream().map(mapper::fromEntityToDomain).toList();
+    }
+
+    @Override
+    public List<ExpenseDomain> findExpenseSince(String username, LocalDate since) {
+        return repository.findExpenseByUsernameSince(username, since).stream()
+                .map(mapper::fromEntityToDomain).toList();
     }
 
     private List<ExpensesByCategoryDomain> groupByCategory(List<ExpenseDomain> expenses) {

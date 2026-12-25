@@ -2,15 +2,13 @@ package com.example.planeo_back.infrastructure.mapper;
 
 import com.example.planeo_back.domain.models.ExpenseAmountByCategoryDomain;
 import com.example.planeo_back.domain.models.expense.ExpenseDomain;
+import com.example.planeo_back.domain.models.expense.ExpenseWeekDomain;
 import com.example.planeo_back.domain.models.expense.ExpensesByCategoryDomain;
 import com.example.planeo_back.domain.models.expense.MonthlyExpensesByCategoryDomain;
 import com.example.planeo_back.infrastructure.adapter.repository.entity.Expense;
 import com.example.planeo_back.domain.models.ExpensePerMonthDomain;
-import com.example.planeo_back.web.DTO.ExpenseDTO;
-import com.example.planeo_back.web.DTO.expense.ExpenseAmountByCategoryDTO;
-import com.example.planeo_back.web.DTO.expense.ExpensePerMonthDTO;
-import com.example.planeo_back.web.DTO.expense.ExpensesByCategoryDTO;
-import com.example.planeo_back.web.DTO.expense.MonthlyExpensesByCategoryDTO;
+import com.example.planeo_back.web.dto.ExpenseDTO;
+import com.example.planeo_back.web.dto.expense.*;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -32,4 +30,5 @@ public interface ExpenseMapper {
     @Mapping(target = "account", ignore = true)
     Expense toEntity(ExpenseDomain expenseDomain);
     List<Expense> toEntity(List<ExpenseDTO> expenseDTOs);
+    ExpenseWeekDTO fromWeekDomainToDTO(ExpenseWeekDomain compute);
 }

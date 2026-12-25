@@ -1,6 +1,6 @@
-package com.example.planeo_back.web.DTO.category;
+package com.example.planeo_back.web.dto.category;
 
-import com.example.planeo_back.web.DTO.expense.ExpenseAmountByCategoryDTO;
+import com.example.planeo_back.web.dto.expense.ExpenseAmountByCategoryDTO;
 
 import java.time.YearMonth;
 import java.util.List;

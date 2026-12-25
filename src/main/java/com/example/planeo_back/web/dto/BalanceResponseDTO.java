@@ -1,4 +1,4 @@
-package com.example.planeo_back.web.DTO;
+package com.example.planeo_back.web.dto;
 
 import java.math.BigDecimal;
 

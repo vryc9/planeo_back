@@ -4,18 +4,15 @@ import com.example.planeo_back.application.exception.account.AccountMessage;
 import com.example.planeo_back.application.exception.account.InvalidAccountException;
 import com.example.planeo_back.application.service.security.AuthService;
 import com.example.planeo_back.domain.models.account.AccountDomain;
-import com.example.planeo_back.domain.models.balance.BalanceDomain;
 import com.example.planeo_back.domain.ports.AccountRepository;
 import com.example.planeo_back.domain.ports.BalanceRepository;
 import com.example.planeo_back.infrastructure.mapper.AccountMapper;
-import com.example.planeo_back.web.DTO.account.AccountCreateRequestDTO;
-import com.example.planeo_back.web.DTO.account.AccountDTO;
-import com.example.planeo_back.web.DTO.account.BalanceTransfertDTO;
-import com.example.planeo_back.web.DTO.balance.DepositRequestDTO;
+import com.example.planeo_back.web.dto.account.AccountCreateRequestDTO;
+import com.example.planeo_back.web.dto.account.AccountDTO;
+import com.example.planeo_back.web.dto.account.BalanceTransfertDTO;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @Service

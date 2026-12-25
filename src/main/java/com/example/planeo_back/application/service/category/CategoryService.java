@@ -6,8 +6,8 @@ import com.example.planeo_back.application.service.security.AuthService;
 import com.example.planeo_back.domain.models.category.CategoryDomain;
 import com.example.planeo_back.domain.ports.CategoryRepository;
 import com.example.planeo_back.infrastructure.mapper.CategoryMapper;
-import com.example.planeo_back.web.DTO.category.CategoryCreateRequestDTO;
-import com.example.planeo_back.web.DTO.category.CategoryDTO;
+import com.example.planeo_back.web.dto.category.CategoryCreateRequestDTO;
+import com.example.planeo_back.web.dto.category.CategoryDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

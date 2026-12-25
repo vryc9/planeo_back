@@ -1,9 +1,8 @@
 package com.example.planeo_back.web.controller;
 
-import com.example.planeo_back.application.exception.category.CategoryMessage;
 import com.example.planeo_back.application.service.category.CategoryService;
-import com.example.planeo_back.web.DTO.category.CategoryCreateRequestDTO;
-import com.example.planeo_back.web.DTO.category.CategoryDTO;
+import com.example.planeo_back.web.dto.category.CategoryCreateRequestDTO;
+import com.example.planeo_back.web.dto.category.CategoryDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

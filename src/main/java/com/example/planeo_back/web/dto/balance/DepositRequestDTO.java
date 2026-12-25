@@ -1,4 +1,4 @@
-package com.example.planeo_back.web.DTO.balance;
+package com.example.planeo_back.web.dto.balance;
 
 import jakarta.validation.constraints.NotNull;
 

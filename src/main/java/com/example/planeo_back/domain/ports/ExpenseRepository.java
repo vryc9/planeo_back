@@ -4,11 +4,13 @@ import com.example.planeo_back.domain.models.ExpenseAmountByCategoryDomain;
 import com.example.planeo_back.domain.models.expense.ExpenseDomain;
 import com.example.planeo_back.domain.enums.ExpenseStatus;
 import com.example.planeo_back.domain.models.ExpensePerMonthDomain;
+import com.example.planeo_back.domain.models.expense.ExpenseWeekDomain;
 import com.example.planeo_back.domain.models.expense.ExpensesByCategoryDomain;
 import com.example.planeo_back.domain.models.expense.MonthlyExpensesByCategoryDomain;
 import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface ExpenseRepository extends IGenericCrudRepository<ExpenseDomain> {
@@ -22,4 +24,5 @@ public interface ExpenseRepository extends IGenericCrudRepository<ExpenseDomain>
     List<ExpenseDomain> findExpenseForCurrentMonth(String username);
     List<ExpenseDomain> findExpenseForLastMonths(String username, int monthCount);
     List<ExpenseDomain> findExpenseByUsernameAndStatus(String username, ExpenseStatus status);
+    List<ExpenseDomain> findExpenseSince(String username, LocalDate since);
 }

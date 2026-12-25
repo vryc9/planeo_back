@@ -1,4 +1,4 @@
-package com.example.planeo_back.web.DTO.expense;
+package com.example.planeo_back.web.dto.expense;
 
 import java.time.YearMonth;
 import java.util.List;

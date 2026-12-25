@@ -1,4 +1,4 @@
-package com.example.planeo_back.web.DTO.account;
+package com.example.planeo_back.web.dto.account;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
